@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>أرشيف المرصد — سجل 1</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: #0b0f14;
+      color: #e6edf3;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+    }
+    main {
+      width: 100%;
+      max-width: 620px;
+      background: #121821;
+      border: 1px solid #263241;
+      border-radius: 12px;
+      padding: 28px;
+      line-height: 1.85;
+    }
+    .tag {
+      font-size: 0.85rem;
+      color: #7ee787;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      margin-bottom: 10px;
+    }
+    h1 { margin: 0 0 14px; font-size: 1.35rem; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; direction: ltr; unicode-bidi: embed; }
+    form { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+    input {
+      flex: 1 1 200px;
+      direction: ltr;
+      padding: 11px 14px;
+      border-radius: 8px;
+      border: 1px solid #303d4e;
+      background: #0b0f14;
+      color: #e6edf3;
+      font-size: 1rem;
+    }
+    button {
+      padding: 11px 20px;
+      border: none;
+      border-radius: 8px;
+      background: #2f81f7;
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    #result {
+      margin-top: 16px;
+      font-size: 0.95rem;
+      word-break: break-all;
+    }
+    #result a { color: #58a6ff; direction: ltr; display: inline-block; margin-top: 6px; }
+    .err { color: #ff7b72; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="tag">[ أرشيف المرصد — سجل رقم 1 ]</div>
+    <h1>تقرير الجرد الليلي</h1>
+    <p>
+      نقلنا أغلب الملفات القديمة من الخادم الرئيسي منتصف الليل، وبقيت النسخ
+      الاحتياطية موزعة على أكثر من رف دون ترتيب واضح. أثناء الجرد سجلنا رقم
+      المرجع الداخلي <span class="mono">41-54-4C-41-53</span> ضمن دفعة الصيانة
+      العادية ثم أغلقنا الدفتر قبل الفجر بقليل. لا توجد مرفقات أخرى في هذه الصفحة.
+    </p>
+    <form id="gate">
+      <input id="answer" type="text" placeholder="أدخل الاسم المستخرج" autocomplete="off" required>
+      <button type="submit">تحقق</button>
+    </form>
+    <div id="result"></div>
+  </main>
+
+  <script>
+    const TARGET = "202-259-235-202-256";
+    const encodeCheck = (str) =>
+      Array.from(str).map((c) => c.charCodeAt(0) * 3 + 7).join("-");
+
+    document.getElementById("gate").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const word = document.getElementById("answer").value.trim().toUpperCase();
+      const out = document.getElementById("result");
+      if (encodeCheck(word) === TARGET) {
+        const nextUrl = new URL("../" + word.toLowerCase() + "/", window.location.href).href;
+        out.innerHTML =
+          `تم فتح المسار التالي:<br><a href="${nextUrl}">${nextUrl}</a>`;
+      } else {
+        out.innerHTML = `<span class="err">الكلمة غير مطابقة.</span>`;
+      }
+    });
+  </script>
+</body>
+</html>
