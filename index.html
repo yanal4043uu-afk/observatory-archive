@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الأرشيف — بوابة الدخول</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: #0b0f14;
+      color: #e6edf3;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+    }
+    main {
+      width: 100%;
+      max-width: 620px;
+      background: #121821;
+      border: 1px solid #263241;
+      border-radius: 12px;
+      padding: 28px;
+      line-height: 1.8;
+    }
+    .tag {
+      font-size: 0.85rem;
+      color: #7ee787;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      margin-bottom: 10px;
+    }
+    h1 { margin: 0 0 14px; font-size: 1.35rem; }
+    pre {
+      direction: ltr;
+      text-align: center;
+      background: #0b0f14;
+      border: 1px solid #263241;
+      border-radius: 8px;
+      padding: 14px;
+      font-size: 1.2rem;
+      letter-spacing: 0.18em;
+      overflow-x: auto;
+    }
+    form { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+    input {
+      flex: 1 1 200px;
+      direction: ltr;
+      padding: 11px 14px;
+      border-radius: 8px;
+      border: 1px solid #303d4e;
+      background: #0b0f14;
+      color: #e6edf3;
+      font-size: 1rem;
+    }
+    button {
+      padding: 11px 20px;
+      border: none;
+      border-radius: 8px;
+      background: #2f81f7;
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    #result {
+      margin-top: 16px;
+      font-size: 0.95rem;
+      word-break: break-all;
+    }
+    #result a { color: #58a6ff; direction: ltr; display: inline-block; margin-top: 6px; }
+    .err { color: #ff7b72; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="tag">[ NODE 01 // ENTRY ]</div>
+    <h1>بوابة الأرشيف</h1>
+    <p>
+      وصلت هذه الرسالة القصيرة من أرشيف قديم؛ صاحبها ترك اسم المفتاح مشفّراً،
+      وكتب في هامش السجل إنه تعوّد يرجع ثلاث خطوات للخلف كل ما ضاع وسط الكلام:
+    </p>
+    <pre>RULRQ</pre>
+    <form id="gate">
+      <input id="answer" type="text" placeholder="أدخل الكلمة المفتاحية" autocomplete="off" required>
+      <button type="submit">تحقق</button>
+    </form>
+    <div id="result"></div>
+  </main>
+
+  <script>
+    const TARGET = "244-253-226-244-241";
+    const encodeCheck = (str) =>
+      Array.from(str).map((c) => c.charCodeAt(0) * 3 + 7).join("-");
+
+    document.getElementById("gate").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const word = document.getElementById("answer").value.trim().toUpperCase();
+      const out = document.getElementById("result");
+      if (encodeCheck(word) === TARGET) {
+        const nextUrl = new URL(word.toLowerCase() + "/", window.location.href).href;
+        out.innerHTML =
+          `تم فتح المسار التالي:<br><a href="${nextUrl}">${nextUrl}</a>`;
+      } else {
+        out.innerHTML = `<span class="err">الكلمة غير مطابقة.</span>`;
+      }
+    });
+  </script>
+</body>
+</html>
